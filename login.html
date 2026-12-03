@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Login &amp; Registration — LearnSphere</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/auth.js"></script>
+</head>
+<body data-page="login">
+  <!-- Header on Auth Page -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="login.html" class="brand-logo">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </span>
+        <span>LearnSphere</span>
+      </a>
+
+      <div class="nav-actions">
+        <button id="theme-toggle-btn" class="theme-toggle" type="button" aria-label="Toggle Theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="auth-section">
+      <div class="container auth-grid">
+        <!-- Left Info Column -->
+        <div class="auth-info">
+          <span class="section-badge">Student Access Portal</span>
+          <h1>Sign In to Your <span>Subscription Learning</span> Workspace</h1>
+          <p style="color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 1.25rem;">
+            Register a new learner account or sign in to explore career tracks, manage your subscription tier, and track study milestones.
+          </p>
+
+          <div class="security-note">
+            Session Security Rule: Refreshing any page automatically clears your active login session and returns you here to sign in again.
+          </div>
+
+          <div class="demo-box">
+            <h4 style="margin-bottom: 0.45rem;">Quick Demo Student Credentials</h4>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.35rem;">
+              <strong>Email:</strong> <code>student@learnsphere.edu</code>
+            </p>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
+              <strong>Password:</strong> <code>Learn@123</code>
+            </p>
+            <button id="fill-demo-btn" type="button" class="btn btn-secondary btn-sm">
+              Fill Demo Credentials
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Login / Registration Card -->
+        <div class="card auth-card">
+          <div id="auth-reason-banner" role="status"></div>
+
+          <div class="auth-tabs" role="tablist" aria-label="Authentication Mode">
+            <button
+              id="tab-login-btn"
+              class="auth-tab-btn active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-auth-tab="login"
+            >
+              Sign In
+            </button>
+            <button
+              id="tab-register-btn"
+              class="auth-tab-btn"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-auth-tab="register"
+            >
+              Register
+            </button>
+          </div>
+
+          <!-- Login Panel -->
+          <div id="panel-login" class="auth-panel active" role="tabpanel">
+            <form id="login-form" autocomplete="off" novalidate>
+              <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <input
+                  type="email"
+                  id="login-email"
+                  class="input-control"
+                  placeholder="Enter your email"
+                  autocomplete="off"
+                  required
+                />
+                <div id="err-login-email" class="error-text"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="login-password">Password</label>
+                <div class="password-wrap">
+                  <input
+                    type="password"
+                    id="login-password"
+                    class="input-control"
+                    placeholder="Enter your password"
+                    autocomplete="new-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="password-toggle"
+                    data-toggle-target="login-password"
+                    aria-label="Show password"
+                  >
+                    Show
+                  </button>
+                </div>
+                <div id="err-login-password" class="error-text"></div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Sign In to LearnSphere</button>
+              <div id="login-form-status" role="status"></div>
+            </form>
+          </div>
+
+          <!-- Registration Panel -->
+          <div id="panel-register" class="auth-panel" role="tabpanel">
+            <form id="register-form" autocomplete="off" novalidate>
+              <div class="form-group">
+                <label for="reg-name">Full Name</label>
+                <input
+                  type="text"
+                  id="reg-name"
+                  class="input-control"
+                  placeholder="e.g. Shitanshu Verma"
+                  autocomplete="off"
+                  required
+                />
+                <div id="err-reg-name" class="error-text"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-email">Email Address</label>
+                <input
+                  type="email"
+                  id="reg-email"
+                  class="input-control"
+                  placeholder="e.g. you@college.edu"
+                  autocomplete="off"
+                  required
+                />
+                <div id="err-reg-email" class="error-text"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-track">Preferred Learning Track</label>
+                <select id="reg-track" class="input-control">
+                  <option value="Web Development">Web Development</option>
+                  <option value="Data Science">Data Science &amp; ML</option>
+                  <option value="UI/UX Design">UI/UX Design</option>
+                  <option value="Cloud & AI">Cloud &amp; DevOps</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-password">Create Password</label>
+                <div class="password-wrap">
+                  <input
+                    type="password"
+                    id="reg-password"
+                    class="input-control"
+                    placeholder="Minimum 6 characters"
+                    autocomplete="new-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="password-toggle"
+                    data-toggle-target="reg-password"
+                    aria-label="Show password"
+                  >
+                    Show
+                  </button>
+                </div>
+                <div id="reg-strength-hint" class="strength-hint"></div>
+                <div id="err-reg-password" class="error-text"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-confirm-password">Confirm Password</label>
+                <div class="password-wrap">
+                  <input
+                    type="password"
+                    id="reg-confirm-password"
+                    class="input-control"
+                    placeholder="Re-enter password"
+                    autocomplete="new-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="password-toggle"
+                    data-toggle-target="reg-confirm-password"
+                    aria-label="Show password"
+                  >
+                    Show
+                  </button>
+                </div>
+                <div id="err-reg-confirm" class="error-text"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="reg-terms" />
+                  <span>I agree to the LearnSphere Student Terms &amp; Guidelines</span>
+                </label>
+                <div id="err-reg-terms" class="error-text"></div>
+              </div>
+
+              <button type="submit" class="btn btn-accent btn-full">Create Student Account</button>
+              <div id="register-form-status" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>&copy; 2026 LearnSphere Learning Program.</span>
+        <span>Pure HTML5 &bull; CSS3 &bull; Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

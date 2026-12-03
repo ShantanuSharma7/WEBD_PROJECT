@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnSphere — Subscription Learning Program</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/auth.js" data-protected="true"></script>
+</head>
+<body data-page="home">
+  <!-- Shared Navigation Header -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </span>
+        <span>LearnSphere</span>
+      </a>
+
+      <ul class="nav-links" id="primary-nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="pricing.html">Plans &amp; Pricing</a></li>
+        <li><a href="dashboard.html">My Learning</a></li>
+        <li><a href="contact.html">Contact &amp; FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <span id="nav-user-badge" class="user-pill"></span>
+        <button id="theme-toggle-btn" class="theme-toggle" type="button" aria-label="Toggle Theme">☾</button>
+        <a href="pricing.html" class="btn btn-primary btn-sm">Start Subscription</a>
+        <button id="logout-btn" class="btn btn-secondary btn-sm" type="button">Logout</button>
+        <button id="menu-toggle-btn" class="menu-toggle" type="button" aria-label="Open Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="section-badge">All-Access Subscription Learning</span>
+          <h1>Master High-Demand Skills with <span>One Flexible Plan</span></h1>
+          <p class="hero-text">
+            Unlock structured career tracks in Web Development, Data Science, UI/UX Design, and Cloud Engineering—complete with hands-on projects, mentor feedback, and verified certificates.
+          </p>
+          <div class="hero-cta">
+            <a href="pricing.html" class="btn btn-primary">Explore Subscription Plans</a>
+            <a href="courses.html" class="btn btn-secondary">Browse Course Catalog</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong data-count-target="50" data-count-suffix="+">50+</strong>
+              <span>Guided Courses</span>
+            </div>
+            <div class="stat-item">
+              <strong data-count-target="12000" data-count-suffix="+">12000+</strong>
+              <span>Active Subscribers</span>
+            </div>
+            <div class="stat-item">
+              <strong data-count-target="96" data-count-suffix="%">96%</strong>
+              <span>Completion Rate</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Featured Learning Tracks Preview">
+          <div class="hero-card-header">
+            <h3>Active Learning Tracks</h3>
+            <span class="live-pill"><span class="live-dot"></span> Live Cohort</span>
+          </div>
+          <div class="track-preview-list">
+            <div class="track-preview-item">
+              <div>
+                <h4>Full-Stack Web Track</h4>
+                <p>HTML5, CSS3, JavaScript &amp; APIs</p>
+              </div>
+              <span class="track-tag">18 Lessons</span>
+            </div>
+            <div class="track-preview-item">
+              <div>
+                <h4>Data Science &amp; ML Track</h4>
+                <p>Python, Analytics &amp; Modeling</p>
+              </div>
+              <span class="track-tag">22 Lessons</span>
+            </div>
+            <div class="track-preview-item">
+              <div>
+                <h4>UI/UX Design Systems</h4>
+                <p>Wireframes, Grids &amp; Accessibility</p>
+              </div>
+              <span class="track-tag">12 Lessons</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Why Subscription Learning Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Why LearnSphere</span>
+          <h2>Built for Continuous Growth, Not One-Off Videos</h2>
+          <p>Traditional courses leave you stuck after one topic. Our subscription model adapts to your goals as you grow.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+              </svg>
+            </div>
+            <h3>Unlimited Track Switching</h3>
+            <p>Start with Frontend Development and pivot into Cloud or Data Science anytime without paying extra fees.</p>
+          </article>
+
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 11 12 14 22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            </div>
+            <h3>Milestone Progress Tracking</h3>
+            <p>Track completed modules, maintain personal study notes, and manage enrolled courses from your dashboard.</p>
+          </article>
+
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="7" />
+                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+              </svg>
+            </div>
+            <h3>Verified Skill Certificates</h3>
+            <p>Earn shareable project certificates when you complete guided tracks—included in every subscription tier.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Courses Preview (Rendered dynamically via js/main.js) -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Popular Tracks</span>
+          <h2>Start Learning Today</h2>
+          <p>A quick look at our top-rated courses included with your LearnSphere membership.</p>
+        </div>
+
+        <div id="featured-courses-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- Testimonials & Newsletter Section -->
+    <section class="section">
+      <div class="container grid-2" style="align-items: start;">
+        <div class="card">
+          <span class="badge badge-accent" style="margin-bottom: 0.75rem;">Student Stories</span>
+          <h3>"Saved me over $400 in single courses."</h3>
+          <p style="margin: 0.75rem 0 1rem;">
+            "Having both Web Development and UI/UX Design under one monthly subscription helped me build my entire final-year portfolio in six weeks."
+          </p>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">
+            <strong>Aarav Kulkarni</strong> &mdash; B.Tech Computer Science Student
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-primary" style="margin-bottom: 0.75rem;">Free Weekly Roadmap</span>
+          <h3>Get Study Guides in Your Inbox</h3>
+          <p style="margin: 0.5rem 0 1rem;">Receive a free curriculum roadmap and practice project idea every Monday.</p>
+          <form id="newsletter-form" novalidate>
+            <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+              <input
+                type="email"
+                id="newsletter-email"
+                class="input-control"
+                placeholder="you@university.edu"
+                aria-label="Email address"
+                style="flex: 1; min-width: 200px;"
+                required
+              />
+              <button type="submit" class="btn btn-primary">Subscribe</button>
+            </div>
+            <div id="newsletter-msg" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand-logo" style="margin-bottom: 0.75rem;">
+            <span class="brand-icon" aria-hidden="true">L</span>
+            <span>LearnSphere</span>
+          </a>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            Subscription-based online learning program built strictly with HTML5, CSS3, and Vanilla JavaScript.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Course Catalog</a></li>
+            <li><a href="pricing.html">Subscription Plans</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Student Portal</h4>
+          <ul>
+            <li><a href="dashboard.html">My Learning Dashboard</a></li>
+            <li><a href="contact.html">FAQ &amp; Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Promo Offer</h4>
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            Use code <strong>LEARN20</strong> on the pricing page for 20% off any plan.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 LearnSphere Learning Program. End-Term Web Project.</span>
+        <span>Pure HTML5 &bull; CSS3 &bull; Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

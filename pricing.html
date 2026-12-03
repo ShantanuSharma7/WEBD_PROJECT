@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plans &amp; Pricing — LearnSphere</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/auth.js" data-protected="true"></script>
+</head>
+<body data-page="pricing">
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </span>
+        <span>LearnSphere</span>
+      </a>
+
+      <ul class="nav-links" id="primary-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="pricing.html" class="active">Plans &amp; Pricing</a></li>
+        <li><a href="dashboard.html">My Learning</a></li>
+        <li><a href="contact.html">Contact &amp; FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <span id="nav-user-badge" class="user-pill"></span>
+        <button id="theme-toggle-btn" class="theme-toggle" type="button" aria-label="Toggle Theme">☾</button>
+        <a href="dashboard.html" class="btn btn-primary btn-sm">My Dashboard</a>
+        <button id="logout-btn" class="btn btn-secondary btn-sm" type="button">Logout</button>
+        <button id="menu-toggle-btn" class="menu-toggle" type="button" aria-label="Open Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-badge">Transparent Subscriptions</span>
+        <h1>Choose Your Learning Plan</h1>
+        <p>Switch between monthly and annual billing, test student promo codes, and activate your subscription right in the browser.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Billing Cycle Switch -->
+        <div class="billing-switch-wrap">
+          <span>Monthly</span>
+          <button
+            id="billing-toggle-btn"
+            class="switch-btn"
+            type="button"
+            aria-pressed="false"
+            aria-label="Toggle Annual Billing"
+          >
+            <span class="switch-thumb"></span>
+          </button>
+          <span>Annual <span class="badge badge-success">Save 25%</span></span>
+        </div>
+
+        <!-- Promo Code Bar -->
+        <div class="card" style="max-width: 560px; margin: 0 auto 2.5rem;">
+          <div style="display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center;">
+            <input
+              type="text"
+              id="promo-code-input"
+              class="input-control"
+              placeholder="Have a promo code? Try LEARN20"
+              aria-label="Promo code"
+              style="flex: 1; min-width: 190px;"
+            />
+            <button id="apply-promo-btn" class="btn btn-secondary" type="button">Apply Code</button>
+          </div>
+          <div id="promo-status" role="status"></div>
+        </div>
+
+        <!-- Dynamic Pricing Cards Grid -->
+        <div id="pricing-cards-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- Plan Feature Comparison Table -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Compare Tiers</span>
+          <h2>Detailed Plan Comparison</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Starter Learner</th>
+                <th>Pro All-Access</th>
+                <th>Campus / Team</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Course Library Access</td>
+                <td>15+ Foundation Courses</td>
+                <td>All 50+ Courses</td>
+                <td>All 50+ Courses</td>
+              </tr>
+              <tr>
+                <td>Guided Projects &amp; Reviews</td>
+                <td>Self-paced only</td>
+                <td>Mentor-reviewed</td>
+                <td>Dedicated Evaluation</td>
+              </tr>
+              <tr>
+                <td>Live Weekly Q&amp;A Sessions</td>
+                <td>—</td>
+                <td>Included</td>
+                <td>Included</td>
+              </tr>
+              <tr>
+                <td>Learner Seats</td>
+                <td>1 Seat</td>
+                <td>1 Seat</td>
+                <td>Up to 5 Seats</td>
+              </tr>
+              <tr>
+                <td>Verified Certificates</td>
+                <td>Included</td>
+                <td>Included</td>
+                <td>Included</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subscription Enrollment Modal -->
+  <div id="checkout-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="checkout-modal-title">Activate Subscription</h3>
+        <button id="close-checkout-modal" class="modal-close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <p id="selected-plan-summary" style="font-weight: 700; color: var(--brand-primary); margin-bottom: 1rem;"></p>
+      <form id="checkout-form" novalidate>
+        <div class="form-group">
+          <label for="sub-name">Full Name</label>
+          <input type="text" id="sub-name" class="input-control" placeholder="e.g. Shitanshu Verma" required />
+        </div>
+        <div class="form-group">
+          <label for="sub-email">Email Address</label>
+          <input type="email" id="sub-email" class="input-control" placeholder="e.g. student@college.edu" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Confirm &amp; Activate Plan</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>&copy; 2026 LearnSphere Learning Program.</span>
+        <span><a href="dashboard.html">Go to My Learning Dashboard &rarr;</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+================================================================================
+LEARNSPHERE — SUBSCRIPTION LEARNING PROGRAM
+END-TERM EXAMINATION PROJECT GUIDE & VIVA PREPARATION NOTES
+================================================================================
+
+1. PROJECT OVERVIEW
+--------------------------------------------------------------------------------
+Project Name : LearnSphere — Subscription Learning Program
+Domain       : EdTech / Online Subscription-Based Learning Platform
+Tech Stack   : Strictly HTML5, CSS3, and Vanilla JavaScript (ES6+)
+               (ZERO external frameworks, libraries, CDNs, or backend servers)
+
+Objective:
+LearnSphere demonstrates how an online subscription-based learning platform
+works on the front end. Instead of buying courses one by one, learners choose a
+monthly or annual subscription tier, browse and filter a course catalog, enroll
+in learning tracks, track weekly study milestones, and save study notes—all
+persisted across pages using the browser's localStorage API.
+
+
+2. FOLDER & FILE STRUCTURE
+--------------------------------------------------------------------------------
+webd/
+├── login.html                           -> Page 0: Student Login & Registration
+├── index.html                           -> Page 1: Home / Landing Page
+├── courses.html                         -> Page 2: Course Catalog & Syllabus Modal
+├── pricing.html                         -> Page 3: Subscription Plans & Checkout
+├── dashboard.html                       -> Page 4: Learner Dashboard & Progress
+├── contact.html                         -> Page 5: FAQ Accordion & Support Form
+├── css/
+│   └── styles.css                       -> Shared stylesheet (Light/Dark themes,
+│                                           Grid, Flexbox, Auth & Responsive UI)
+├── js/
+│   ├── auth.js                          -> Route protection, reload detection,
+│   │                                       login/register & session clearing
+│   ├── data.js                          -> Central data arrays (COURSES_DATA,
+│   │                                       PLANS_DATA, FAQ_DATA)
+│   └── main.js                          -> Application logic, DOM manipulation,
+│                                           localStorage & event handling
+└── PROJECT_EXPLANATION_AND_VIVA_GUIDE.txt -> This study & viva guide
+
+
+3. WHAT EACH WEBPAGE DOES (PAGE-BY-PAGE EXPLANATION)
+--------------------------------------------------------------------------------
+0. login.html (Registration & Login Portal)
+   - Tab-switched Authentication Card ("Sign In" and "Register" panels).
+   - Sign In Form: Validates email & password against registered accounts in
+     localStorage (plus built-in demo account: student@learnsphere.edu /
+     Learn@123), includes Show/Hide password toggle and "Fill Demo Credentials".
+   - Registration Form: Collects Full Name, Email, Preferred Learning Track,
+     Password (with live Weak/Medium/Strong strength indicator), Confirm
+     Password, and Terms checkbox. Prevents duplicate email registration and
+     saves new accounts to localStorage ("learnsphere_registered_users").
+   - Non-Persistent Login on Refresh: Uses autocomplete="off" and resets form
+     inputs on load. Any page refresh clears the active login session so
+     credentials never stay logged in across a reload.
+
+A. index.html (Home Page)
+   - Semantic Header & Sticky Navbar with brand logo, page links, theme toggle,
+     and mobile hamburger menu.
+   - Hero Section with value proposition, Call-To-Action (CTA) buttons,
+     animated statistic counters (data-count-target), and a live track preview
+     card.
+   - "Why LearnSphere" 3-column feature section using inline SVG icons (no
+     external icon library needed).
+   - "Popular Tracks" section dynamically populated from COURSES_DATA (first 3
+     courses) using JavaScript.
+   - Student Testimonial card and Weekly Roadmap Newsletter form with client-side
+     Regular Expression (Regex) email validation.
+
+B. courses.html (Course Catalog Page)
+   - Category Filter Pills: Filter courses by All, Web Development, Data
+     Science, UI/UX Design, or Cloud & AI.
+   - Live Search Bar & Level Dropdown: Filter simultaneously by course title,
+     summary, instructor name, and difficulty level (Beginner/Intermediate/Advanced).
+   - Syllabus Modal: Clicking "Syllabus" opens a modal dialog displaying full
+     course details and module breakdown without leaving the page.
+   - Enroll / Remove Toggle: Clicking "+ Enroll Now" saves the course ID in
+     localStorage ("learnsphere_enrolled_courses") and updates the UI
+     immediately with a toast notification.
+
+C. pricing.html (Plans & Pricing Page)
+   - Billing Cycle Switch: Toggle between Monthly and Annual billing. Annual
+     billing dynamically updates prices across all 3 tiers (Starter Learner,
+     Pro All-Access, Campus / Team) with a 25% discount.
+   - Promo Code Validator: Entering "LEARN20" applies an extra 20% discount to
+     the displayed plan prices and displays a live confirmation alert.
+   - Plan Comparison Table: Responsive HTML table comparing all tiers.
+   - Subscription Activation Modal: Clicking "Choose <Plan>" opens a modal form
+     with name and email validation. Submitting saves the active subscription
+     object to localStorage ("learnsphere_active_plan").
+
+D. dashboard.html (My Learning Dashboard Page)
+   - Active Subscription Card: Reads "learnsphere_active_plan" from
+     localStorage and shows your current plan, billing type, price, and start
+     date (or prompts you to pick a plan).
+   - Enrolled Courses List: Reads "learnsphere_enrolled_courses" from
+     localStorage, matches IDs against COURSES_DATA, and lets you remove
+     courses.
+   - Weekly Study Milestones Checklist: Interactive checkboxes backed by
+     localStorage ("learnsphere_module_progress") that dynamically update an
+     animated progress bar and percentage label.
+   - Personal Study Notes: Textarea saved to localStorage
+     ("learnsphere_study_notes") so notes survive page reloads.
+   - "Reset Saved Data" button to clear localStorage keys cleanly during demos.
+
+E. contact.html (Contact & FAQ Page)
+   - Interactive FAQ Accordion: Dynamically generated from FAQ_DATA in data.js;
+     clicking a question expands/collapses the answer with smooth CSS height
+     transitions.
+   - Academic Support Form: Validates Name (min 2 chars), Email (Regex check),
+     Topic selection, and Message (min 10 chars) with inline error messages
+     under each field and an escaped confirmation message on success.
+
+
+4. KEY HTML5, CSS3 & JAVASCRIPT CONCEPTS USED
+--------------------------------------------------------------------------------
+HTML5 Concepts:
+- Semantic Tags: <header>, <nav>, <main>, <section>, <article>, <aside>,
+  <footer> for clean structure and accessibility.
+- Accessibility Attributes: aria-label, aria-expanded, aria-pressed, role="dialog",
+  role="status", and <label for="..."> pairings.
+- Inline SVGs: Crisp vector icons embedded directly in HTML so zero external
+  icon libraries are required.
+- Data Attributes: data-page="...", data-category="...", data-id="...",
+  data-count-target="..." used by JavaScript to attach behavior cleanly.
+
+CSS3 Concepts:
+- CSS Custom Properties (Variables) in :root and body.dark-theme overrides for
+  instant Light/Dark mode switching.
+- CSS Grid (grid-template-columns: repeat(3, 1fr), hero-grid, footer-grid)
+  for 2D page layouts.
+- Flexbox (navbar, filter-toolbar, card actions, pricing card alignment) for 1D
+  alignment and spacing.
+- Sticky Positioning (position: sticky on .site-header) and Fixed Positioning
+  (.modal-backdrop, .toast).
+- Responsive Design using clamp() fluid typography and @media breakpoints at
+  960px (tablet) and 720px (mobile hamburger menu + single-column stacking).
+- Keyframe Animation (@keyframes modalIn) and CSS Transitions for hover states,
+  progress bar width, and accordion expansion.
+
+JavaScript (Vanilla ES6+) Concepts:
+- IIFE Pattern: (function () { "use strict"; ... })(); wraps main.js to avoid
+  polluting the global window namespace.
+- Separation of Concerns: data.js holds application data; main.js holds logic.
+- Page-Based Initialization: Reads document.body.getAttribute("data-page") on
+  DOMContentLoaded to run only the code needed for the current HTML page.
+- DOM Manipulation: querySelector, getElementById, classList.toggle/add/remove,
+  and template string rendering into innerHTML.
+- Event Delegation: Attaching one click listener to a parent container (like
+  #courses-catalog-grid or #pricing-cards-grid) and checking event.target.closest(...)
+  instead of attaching listeners to every dynamic button.
+- Array Methods: .filter(), .map(), .find(), .slice(), .includes() for
+  searching, filtering, and rendering cards dynamically.
+- Web Storage API (localStorage): JSON.stringify() and JSON.parse() wrapped in
+  try/catch blocks to persist theme, subscription, courses, checklist, and notes.
+- XSS Prevention Helper (escapeHTML): Converts user-entered strings via
+  element.textContent before inserting into HTML to prevent HTML injection.
+- Client-Side Form Validation: Regular Expression (/^[^\s@]+@[^\s@]+\.[^\s@]+$/)
+  for email checking and length checks before form submission.
+
+
+5. HOW TO DEMO THE PROJECT IN THE VIVA (STEP-BY-STEP FLOW)
+--------------------------------------------------------------------------------
+1. Open login.html (or open index.html directly—it will automatically redirect
+   to login.html because no active session exists yet).
+2. Click the "Register" tab -> Create a new student account -> Observe it switch
+   back to "Sign In" with a confirmation banner -> Sign in with your new
+   credentials (or click "Fill Demo Credentials" for quick testing).
+3. Browse index.html -> courses.html -> Filter by "Web Development", type
+   "Bootcamp" in search, click "Syllabus", then click "+ Enroll Now".
+4. Click "Plans & Pricing" -> Toggle Monthly/Annual, enter promo code LEARN20
+   and click "Apply Code" to show live price recalculation, then click "Choose
+   Pro All-Access" and submit the modal form.
+5. Click "My Learning" -> Show your active login session card, chosen
+   subscription plan, enrolled courses, milestone progress bar, and study notes.
+6. Press Refresh (F5 / Browser Reload) on ANY page -> Demonstrate that the
+   session is immediately cleared and the site redirects back to login.html
+   with a "Page refreshed — your active login session was cleared" message!
+7. Click "Contact & FAQ" (after signing back in) -> Expand/collapse FAQs and
+   demonstrate form validation.
+
+
+6. EXPECTED VIVA QUESTIONS & MODEL ANSWERS
+--------------------------------------------------------------------------------
+Q1. Why did you use strictly HTML, CSS, and JavaScript without Bootstrap or React?
+Ans: To demonstrate core web fundamentals without relying on abstractions. Pure
+     CSS Grid, Flexbox, and CSS Variables handle layout and theming cleanly,
+     while Vanilla JS handles DOM manipulation, state, and persistence directly.
+
+Q2. How do multiple HTML pages share data (like enrolled courses & plan) without
+    a database or backend?
+Ans: Using the browser's localStorage API. When a user enrolls in a course on
+     courses.html or activates a plan on pricing.html, we serialize the data
+     with JSON.stringify() into localStorage, and dashboard.html reads it back
+     with JSON.parse().
+
+Q3. What is the difference between localStorage and sessionStorage?
+Ans: Both store key-value string pairs in the browser, but localStorage
+     persists even after the browser tab or window is closed, whereas
+     sessionStorage is cleared as soon as the tab/session ends.
+
+Q4. Why did you separate data.js and main.js instead of putting everything in
+    one JavaScript file?
+Ans: Separation of concerns. Keeping course, plan, and FAQ arrays in data.js
+     makes content easy to update or replace with a backend API later, while
+     main.js focuses purely on UI logic and event handling.
+
+Q5. How does the single main.js file know which page is currently open?
+Ans: Each HTML file has a custom data attribute on its <body> tag, such as
+     <body data-page="courses">. On DOMContentLoaded, main.js reads that
+     attribute and calls only the initializer function for that page.
+
+Q6. What is Event Delegation, and where did you use it?
+Ans: Event delegation means placing one event listener on a parent element
+     instead of individual child buttons. We used it on #courses-catalog-grid,
+     #pricing-cards-grid, #dashboard-enrolled-list, and #faq-accordion-list
+     with event.target.closest(...) because those cards are dynamically
+     re-rendered whenever filters or states change.
+
+Q7. How did you implement Light Mode and Dark Mode in CSS?
+Ans: Using CSS Custom Properties (variables like --bg-body, --bg-surface,
+     --text-primary) defined in :root, and overriding them under body.dark-theme.
+     JavaScript toggles the "dark-theme" class on <body> and saves the choice in
+     localStorage.
+
+Q8. What is the difference between CSS Grid and Flexbox? How did you use both?
+Ans: Flexbox is one-dimensional (aligning items in a row or column—used in the
+     navbar, button groups, and filter bar). CSS Grid is two-dimensional
+     (rows and columns together—used in .grid-3 for course/pricing cards,
+     .hero-grid, and .footer-grid).
+
+Q9. Why did you use semantic HTML5 tags like <header>, <main>, <section>, and
+    <article> instead of only <div>?
+Ans: Semantic tags give meaning to the document structure, improve screen-reader
+     accessibility, help search engines (SEO), and make code more readable.
+
+Q10. What does "novalidate" on your <form> tags do, and why did you use it?
+Ans: "novalidate" disables the browser's default popup validation tooltips so our
+     custom JavaScript validation can display consistent, styled error messages
+     inside <div class="error-text"> elements beneath each input.
+
+Q11. How do you prevent Cross-Site Scripting (XSS) when displaying user input?
+Ans: We created an escapeHTML() helper function in main.js that assigns user
+     input to element.textContent and reads back innerHTML, ensuring any
+     injected <script> or HTML tags are rendered safely as plain text.
+
+Q12. What is the purpose of the IIFE ((function(){ ... })()) in main.js?
+Ans: An Immediately Invoked Function Expression creates a private scope so helper
+     functions and variables in main.js do not leak into the global window
+     object or conflict with other scripts.
+
+Q13. How does the promo code and billing toggle price calculation work?
+Ans: Each plan in PLANS_DATA stores monthlyPrice and annualPrice. Toggling the
+     switch flips a boolean (isAnnual), and entering LEARN20 sets
+     discountPercent = 20. renderPlans() recalculates prices dynamically with
+     Math.round(basePrice * (1 - discountPercent / 100)).
+
+Q14. How did you make the website responsive for mobile devices?
+Ans: Using the viewport meta tag, fluid clamp() font sizing, flexible CSS Grid
+     rules, and @media queries at max-width: 960px and 720px that collapse
+     multi-column grids into a single column and switch the navbar into a
+     toggleable mobile menu.
+
+Q15. What happens if someone opens the site offline?
+Ans: It works 100% offline because there are zero external CSS/JS CDN links, zero
+     external fonts, and all icons are inline SVGs.
+
+Q16. How does the website log the user out and redirect to login.html whenever
+     the page is refreshed?
+Ans: Every protected HTML page loads js/auth.js in its <head> with
+     data-protected="true". Inside auth.js, isPageReload() checks the
+     Performance Navigation Timing API (performance.getEntriesByType("navigation")
+     with type === "reload", plus legacy performance.navigation.type === 1).
+     When a reload is detected, auth.js clears the active session from
+     sessionStorage and window.name and immediately calls
+     window.location.replace("login.html?reason=refresh") before the page body
+     even renders.
+
+Q17. Why do registered accounts remain saved after a refresh while the active
+     login session does not?
+Ans: Registered user accounts ("learnsphere_registered_users") are stored in
+     localStorage so users do not lose their newly created accounts. Meanwhile,
+     the active login session ("learnsphere_auth_session") is stored only in
+     sessionStorage (and window.name for cross-file navigation) and is
+     explicitly wiped on every page reload, logout, or tab close.
+
+Q18. Why did you place <script src="js/auth.js" data-protected="true"> inside
+     <head> instead of at the bottom of <body>?
+Ans: Placing auth.js in <head> executes the authentication and reload check
+     synchronously before the browser paints the page body, preventing any
+     brief visual flash of protected content before redirecting to login.html.
+
+================================================================================
+END OF GUIDE — GOOD LUCK WITH YOUR END-TERM EXAMINATION!
+================================================================================
